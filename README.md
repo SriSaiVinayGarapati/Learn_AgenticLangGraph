@@ -1,0 +1,6 @@
+# Learn Agentic LangGraph
+
+- [`chatbot.ipynb`](chatbot.ipynb) starts with a basic chatbot built using the LangGraph Graph API. It then adds tools and a ReAct loop so the model can use tool results to decide what to do next. The final examples show how to remember messages across turns and stream graph updates as they happen.
+- [`humanintheloop.ipynb`](humanintheloop.ipynb) builds a chatbot that can pause during a tool call to ask a person for help. An in-memory checkpoint saves the graph state, and `Command(resume=...)` passes the human response back into the paused conversation.
+- [`sequentialMultiAgents.py`](sequentialMultiAgents.py) runs a two-agent workflow. A researcher searches the web with Tavily and summarizes the findings, then hands them to a writer that turns them into a short report. The graph routes tool results back to the agent that requested them.
+- [`supervisorMultiAIAgents.py`](supervisorMultiAIAgents.py) uses a supervisor to choose the next agent based on which work is complete. A researcher gathers background, an analyst interprets the findings, and a writer turns the research and analysis into a final report. The script demonstrates the workflow with a question about AI in healthcare.
